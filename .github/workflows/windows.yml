@@ -73,9 +73,9 @@ jobs:
       # ---- Microsoft Store (MSIX) ----------------------------------------
       - name: MSIX-pakket maken
         env:
-          IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME || 'LRvdLinden.Jigglr' }}
-          PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=JigglrTest' }}
-          PUBLISHER_DISPLAY: ${{ vars.MSIX_PUBLISHER_DISPLAY || 'LRvdLinden' }}
+          IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME || '6500Appster.nu.JigglrMousemover' }}
+          PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=8721B953-8B53-4684-AE30-BF5F30766E81' }}
+          PUBLISHER_DISPLAY: ${{ vars.MSIX_PUBLISHER_DISPLAY || 'Appster.nu' }}
         run: |
           [xml]$proj = Get-Content windows/Jigglr/Jigglr.csproj
           $version = ($proj.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version + ".0"
@@ -91,11 +91,11 @@ jobs:
           $kit = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\makeappx.exe" | Sort-Object FullName | Select-Object -Last 1
           & $kit.FullName pack /o /d $layout /p Jigglr.msix
           if ($LASTEXITCODE -ne 0) { throw "makeappx faalde" }
-          Copy-Item Jigglr.msix Jigglr-store-unsigned.msix
+          Copy-Item Jigglr.msix "Jigglr-$version-store.msix"
 
       - name: MSIX testen (testcertificaat, installeren, starten, verwijderen)
         env:
-          PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=JigglrTest' }}
+          PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=8721B953-8B53-4684-AE30-BF5F30766E81' }}
         run: |
           $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject $env:PUBLISHER -CertStoreLocation Cert:\CurrentUser\My `
             -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
@@ -122,5 +122,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Jigglr-Store-MSIX
-          path: Jigglr-store-unsigned.msix
+          path: Jigglr-*-store.msix
           if-no-files-found: error

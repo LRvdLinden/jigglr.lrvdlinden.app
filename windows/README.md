@@ -41,13 +41,6 @@ Startopties: `--portable`, `--settings`, `--uninstall`, `--selftest`.
 
 `windows/Package/` bevat het MSIX-manifest en de tegels. De workflow bouwt `Jigglr-store-unsigned.msix` (artifact *Jigglr-Store-MSIX*) en test het pakket door het met een testcertificaat te installeren, te starten en weer te verwijderen. Microsoft ondertekent het pakket zelf bij publicatie in de Store, waardoor SmartScreen geen waarschuwing meer toont.
 
-Eenmalig in Partner Center (gratis voor individuele ontwikkelaars):
-
-1. Maak een app aan en reserveer de naam **Jigglr**.
-2. Neem bij *Productidentiteit* deze drie waarden over als repository-variabelen (Settings › Secrets and variables › Actions › Variables):
-   - `MSIX_IDENTITY_NAME` = *Package/Identity/Name*
-   - `MSIX_PUBLISHER` = *Package/Identity/Publisher* (begint met `CN=`)
-   - `MSIX_PUBLISHER_DISPLAY` = *Package/Properties/PublisherDisplayName*
-3. Draai de workflow opnieuw en upload de MSIX uit het artifact bij de inzending.
+Store-app: **Jigglr: Mouse mover**, Store ID `9N398BQ3X4MV` (<https://apps.microsoft.com/detail/9N398BQ3X4MV>). De Productidentiteit uit Partner Center staat als standaard in de workflow (`6500Appster.nu.JigglrMousemover`, uitgever `Appster.nu`); repo-variabelen `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` en `MSIX_PUBLISHER_DISPLAY` overschrijven die zo nodig. Upload `Jigglr-<versie>-store.msix` uit het artifact *Jigglr-Store-MSIX* bij de inzending. Verhoog voor elke nieuwe inzending `Version` in `Jigglr.csproj`.
 
 In de Store-versie regelt Windows installeren en bijwerken; starten bij inloggen zet je aan via Instellingen › Apps › Opstarten (de app heeft daar een knop voor).
