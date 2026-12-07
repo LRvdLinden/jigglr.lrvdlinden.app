@@ -1,0 +1,1 @@
+jiggler,muis,bewegen,slaapstand,antislaap,beschikbaar,status,vergrendelen,timer,cursor,inactief

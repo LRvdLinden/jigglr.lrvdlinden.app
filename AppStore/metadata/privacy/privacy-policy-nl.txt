@@ -1,0 +1,78 @@
+Jigglr: privacy
+Kort gezegd: Jigglr verzamelt niets. Hieronder lees je precies wat de app op je Mac of pc doet, welke toestemmingen hij gebruikt en hoe deze website werkt.
+
+Geen account: Je hoeft je nergens aan te melden.
+Geen tracking: Geen analytics, advertenties of trackers.
+Blijft op je computer: Instellingen worden alleen lokaal bewaard.
+
+Jigglr voor Mac
+
+Jigglr werkt volledig op je eigen Mac. De app heeft geen account, geen server en geen internetverbinding nodig om te werken.
+
+• Jigglr verzamelt geen persoonsgegevens en stuurt niets naar mij of naar anderen.
+
+• Er zit geen analytics, crashrapportage van derden, advertentienetwerk of tracker in de app.
+
+• Je instellingen (zoals modus, timers, planning en sneltoets) worden alleen lokaal op je Mac bewaard, in de standaard voorkeuren van macOS.
+
+Dat staat ook zo in het privacymanifest van de app: geen tracking en geen verzamelde gegevenstypen.
+
+Toestemmingen op de Mac
+
+Toegankelijkheid
+
+Alleen nodig voor Muis bewegen, klikken, scrollen en de stille toetsaanslag. macOS vraagt deze toestemming voordat een app de cursor mag bewegen of invoer mag sturen. Jigglr gebruikt hem alleen om die acties uit te voeren. De app leest geen schermen, geen tekst en geen toetsaanslagen die je zelf typt.
+
+Om te bepalen of je zelf even niets doet, kijkt Jigglr alleen hoeveel seconden er sinds je laatste invoer zijn verstreken. Wat je typt of waar je klikt, ziet de app niet.
+
+Wat Jigglr lokaal bekijkt
+
+• Batterij en stroom: om te pauzeren op batterij of onder een percentage.
+
+• Schermen: om alleen te draaien als er een extern scherm is aangesloten.
+
+• Apps: als je die voorwaarde aanzet, kijkt Jigglr welke apps er draaien of vooraan staan.
+
+• Vergrendeling: om te pauzeren als je scherm vergrendeld is of een andere gebruiker actief is.
+
+Dit gebeurt allemaal op je Mac en wordt nergens opgeslagen of verstuurd.
+
+Openen bij inloggen, sneltoets en Opdrachten
+
+Openen bij inloggen gebruikt de standaardfunctie van macOS. De sneltoets wordt bij macOS geregistreerd, zodat alleen die ene combinatie Jigglr bereikt. Acties in de Opdrachten-app en Siri draaien lokaal via de systeemfuncties van Apple.
+
+Jigglr voor Windows
+
+Ook op Windows verzamelt Jigglr niets en verstuurt de app niets. Je instellingen worden alleen lokaal in je eigen gebruikersprofiel bewaard.
+
+• Geen adminrechten: Jigglr draait als los bestand onder je eigen account en verandert niets aan het systeem.
+
+• Muis bewegen en klikken gebruikt de standaard invoerfuncties van Windows, alleen om die acties uit te voeren. De app leest niet wat je typt of op je scherm staat.
+
+• Openen bij inloggen gebruikt de opstartinstelling van Windows voor je eigen gebruikersaccount.
+
+• Downloaden: het bestand komt rechtstreeks van deze website. Daarvoor geldt hetzelfde als voor elk ander bezoek, zie Deze website.
+
+Doneren
+
+Doneer je via lrvdlinden.app/donate, dan rond je de betaling af bij de betaaldienst die je daar kiest. De app en deze website verwerken zelf geen betaalgegevens. Wat er bij een donatie gebeurt, lees je in de privacyverklaring van lrvdlinden.app.
+
+Deze website
+
+jigglr.lrvdlinden.app heeft geen formulieren, accounts, cookies of analytics. De lettertypen worden vanaf deze website zelf geladen, niet via een externe dienst.
+
+Zoals bij elke website ontvangt de server bij een bezoek technische gegevens, zoals je IP-adres, het tijdstip, de opgevraagde pagina en je browsertype. De hostingpartij gebruikt die alleen om de site veilig en bereikbaar te houden en bewaart ze kort.
+
+Links naar andere sites, zoals de donatiepagina, brengen je naar diensten met een eigen privacybeleid.
+
+Je rechten en contact
+
+Jigglr en deze website zijn van Léon van der Linden. Omdat de app geen persoonsgegevens verzamelt, heb ik niets van je om in te zien, aan te passen of te verwijderen. Heb je toch een vraag over privacy, neem dan contact op via de supportpagina.
+
+Ben je het niet eens met hoe er met je gegevens wordt omgegaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.
+
+Wijzigingen
+
+Verandert er iets aan de app of aan deze website dat invloed heeft op je privacy, dan pas ik deze verklaring aan en zie je hieronder de nieuwe datum.
+
+Laatst bijgewerkt: 7 december 2026

@@ -1,0 +1,38 @@
+Jigglr houdt je Mac wakker en je status actief, gewoon vanuit de menubalk.
+
+Klik op het icoon in de menubalk en je Mac gaat niet meer in slaap. Kies of Jigglr dat onzichtbaar doet, of af en toe de cursor een klein stukje beweegt, zodat chat- en videobel-apps je als actief blijven tonen.
+
+WAKKER HOUDEN
+• Onzichtbaar: voorkomt slaap zonder je cursor aan te raken, zonder toestemming
+• Muis bewegen: de cursor beweegt een klein stukje, zodat je actief blijft
+• Kies of ook het scherm aan blijft, of alleen je Mac wakker blijft
+• Timers van 15 minuten tot 12 uur, tot het einde van de dag of tot je stopt
+• Elke dag automatisch stoppen op een vast tijdstip
+
+BEWEGING NAAR JE ZIN
+• Patronen: duwtje, cirkel, zigzag of zwerven
+• Kies het ritme, het bereik en een startvertraging
+• Alleen bewegen als je de Mac zelf niet gebruikt
+• Natuurlijke variatie, en de cursor terug naar waar hij stond
+• Extra: scrollen, klikken op gekozen posities of een stille toetsaanslag
+
+PLANNING EN SLIMME PAUZES
+• Automatisch aan op je werkdagen en -tijden
+• Natuurlijke tijden: elke dag 1 tot 5 minuten verschoven
+• Pauzeren op batterij of als de batterij bijna leeg is
+• Pauzeren als het scherm vergrendeld is of een andere gebruiker actief is
+• Alleen werken met een extern scherm of als een gekozen app open is
+• Pauzeren als een gekozen app vooraan staat, handig voor games en presentaties
+
+HANDIG
+• Sneltoets ⌃⌥⌘J, zelf in te stellen
+• Acties voor de app Opdrachten: start, stop en aan/uit
+• Open bij inloggen
+• Kies je eigen menubalk-icoon en toon de resterende tijd
+• Licht, donker of automatisch
+• Nederlands en Engels
+
+PRIVACY
+Jigglr verzamelt geen gegevens. Geen account, geen analytics, geen advertenties en geen tracking. Je instellingen blijven op je Mac.
+
+Jigglr is gratis. Meer apps van de ontwikkelaar vind je in de instellingen onder Ontdekken.

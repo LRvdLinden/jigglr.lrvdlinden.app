@@ -1,0 +1,31 @@
+WHAT THE APP DOES
+Jigglr is a menu bar utility that keeps the Mac awake. It can do this invisibly (power assertion only) or by moving the pointer a tiny bit at an interval, so chat and video call apps keep showing the user as active. It has timers, a weekday schedule and automatic pauses (battery, locked screen, chosen apps). Free, no account, no data collection.
+
+HOW TO TEST
+1. Launch Jigglr. A short splash appears, then a 2-page welcome window. Page 1 explains the app; click Continue. Page 2 lets you pick a mode (Invisible or Move mouse); click "Start using Jigglr".
+2. Jigglr has NO Dock icon and no main window. Its icon (a pointer with small arcs) appears in the menu bar at the top right of the screen. Click it to open the panel.
+3. In the panel, click "Keep my Mac awake". The status changes to "Awake until you stop". Click "Turn off" to stop. The buttons 15 min / 30 min / 1 hr / 2 hr / 4 hr / End of day start a timer; "More durations" has longer timers.
+4. The segmented control switches between Invisible and Move mouse.
+5. Click "Settings…" (or press Cmd+,) to open the settings window with the tabs Keep awake, Movement, Schedule, Conditions and General.
+6. Global keyboard shortcut: Control+Option+Command+J toggles Jigglr from anywhere (can be changed under General).
+7. Shortcuts app: the actions Start Jigglr (optional minutes), Stop Jigglr and Toggle Jigglr are available.
+8. Under General > "Show the welcome screen" the onboarding can be shown again.
+
+PERMISSIONS
+Invisible mode needs no permission. Move mouse (and the optional scroll, click and silent Shift key press) posts input events, which macOS only allows after the user grants Accessibility access. The app shows an explanation with an "Allow access" button that opens System Settings > Privacy & Security > Accessibility. If access is not granted, Jigglr keeps the Mac awake invisibly and keeps working. The app never reads screen contents or what the user types; for "only when I'm not using the Mac" it only reads the number of seconds since the last input event.
+
+DATA
+No network calls are needed for the app to work. No analytics, no third-party SDKs, no ads, no tracking. Settings are stored locally in UserDefaults.
+
+ACCOUNT
+No login required.
+
+IN-APP PURCHASES
+The app contains no in-app purchases, subscriptions or ads. It is free. The General tab contains links to the privacy policy, support page, the developer's website ("More apps from the developer") and a "Support the developer" link to the developer's website; nothing in the app is unlocked by it.
+
+OTHER
+The app may show Apple's standard rating prompt (requestReview) at most once a week, only after it has been used for a while.
+The "Open at login" option uses SMAppService.
+
+WHAT'S NEW
+First version.
