@@ -1,0 +1,71 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ["windows/**", ".github/workflows/windows.yml"]
+  pull_request:
+    paths: ["windows/**", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Unit-tests
+        run: dotnet run --project windows/Jigglr.Tests -c Release
+
+      - name: Build Jigglr.exe (.NET Framework 4.8, AnyCPU)
+        run: dotnet build windows/Jigglr/Jigglr.csproj -c Release -warnaserror
+
+      - name: Selftest (resources, instellingen, patronen)
+        run: |
+          $exe = "windows/Jigglr/bin/Release/net48/Jigglr.exe"
+          $p = Start-Process $exe -ArgumentList "--selftest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "selftest faalde ($($p.ExitCode))" }
+
+      - name: Installeren en verwijderen zonder beheerdersrechten
+        run: |
+          $exe = "windows/Jigglr/bin/Release/net48/Jigglr.exe"
+          $p = Start-Process $exe -ArgumentList "--selftest-install" -Wait -PassThru
+          $log = "$env:APPDATA\Jigglr\error.log"
+          if (Test-Path $log) { Get-Content $log }
+          if ($p.ExitCode -ne 0) { throw "install-test faalde ($($p.ExitCode))" }
+          Start-Sleep -Seconds 4
+          if (Test-Path "$env:LOCALAPPDATA\Programs\Jigglr") { throw "installatiemap niet opgeruimd" }
+
+      - name: Opstarttest (app draait 10 seconden in het systeemvak)
+        run: |
+          $exe = Resolve-Path "windows/Jigglr/bin/Release/net48/Jigglr.exe"
+          $p = Start-Process $exe -ArgumentList "--portable" -PassThru
+          Start-Sleep -Seconds 10
+          if ($p.HasExited) { throw "Jigglr is gestopt met code $($p.ExitCode)" }
+          if (-not (Test-Path "$env:APPDATA\Jigglr\settings.json")) { throw "geen settings.json" }
+          Get-Content "$env:APPDATA\Jigglr\settings.json"
+          # Tweede start mag geen tweede proces laten draaien
+          $p2 = Start-Process $exe -PassThru
+          if (-not $p2.WaitForExit(10000)) { throw "tweede instantie bleef draaien" }
+          Stop-Process -Id $p.Id -Force
+          $log = "$env:APPDATA\Jigglr\error.log"
+          if (Test-Path $log) { Get-Content $log; throw "error.log gevonden" }
+
+      - name: Exe-info
+        run: |
+          $f = Get-Item "windows/Jigglr/bin/Release/net48/Jigglr.exe"
+          "{0} bytes, versie {1}" -f $f.Length, $f.VersionInfo.ProductVersion
+          (Get-FileHash $f -Algorithm SHA256).Hash
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jigglr-Windows
+          path: windows/Jigglr/bin/Release/net48/Jigglr.exe
+          if-no-files-found: error
