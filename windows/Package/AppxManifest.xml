@@ -14,7 +14,7 @@
   <Identity Name="__IDENTITY_NAME__" Publisher="__PUBLISHER__" Version="__VERSION__" ProcessorArchitecture="neutral" />
 
   <Properties>
-    <DisplayName>Jigglr: Mouse mover</DisplayName>
+    <DisplayName>Jigglr: Mouse Mover</DisplayName>
     <PublisherDisplayName>__PUBLISHER_DISPLAY__</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <Description>Keeps your PC awake and your status active, right from the system tray.</Description>
