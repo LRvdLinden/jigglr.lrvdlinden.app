@@ -1,0 +1,4 @@
+Jigglr is a system tray utility that keeps the PC awake. It has no main window: after launch, its icon appears in the notification area (bottom right, possibly behind the ^ arrow). On first launch a short welcome window is shown.
+How to test: left-click the tray icon to switch Jigglr on or off. Right-click opens the menu with "Turn on for" (timers), "Move the mouse", "Keep display on", "Settings…", "Donate" and "Quit Jigglr". Settings has the tabs General, Movement, Schedule, Pause and About. Global shortcut: Ctrl+Alt+J.
+"Move the mouse" moves the cursor a few pixels at the chosen interval (default 60 seconds); the invisible mode only prevents sleep via SetThreadExecutionState.
+No account or sign-in is needed. No in-app purchases or ads. "Donate" opens the developer's website in the browser; it unlocks nothing. The app collects no data and makes no network calls of its own.

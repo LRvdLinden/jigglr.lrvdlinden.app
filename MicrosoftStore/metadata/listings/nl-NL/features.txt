@@ -1,0 +1,13 @@
+Voorkomt slaapstand en vergrendeling
+Beweegt optioneel de muis
+Houdt Teams en Slack op beschikbaar
+Patronen: duwtje, cirkel, zigzag of dwalen
+Optioneel scrollen, klikken en stille toetsaanslag
+Timers van 15 minuten tot 8 uur
+Planning per weekdag
+Pauzeert bij vergrendeld scherm of batterij
+Pauzeert als een gekozen app vooraan staat
+Globale sneltoets Ctrl + Alt + J
+Start automatisch bij inloggen
+Geen beheerdersrechten nodig
+Gratis, geen advertenties, geen tracking

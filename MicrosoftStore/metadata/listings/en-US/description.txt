@@ -1,0 +1,37 @@
+Jigglr keeps your PC awake and your status active, right from the system tray.
+
+Click the icon and your PC stops going to sleep or locking. Choose whether Jigglr does this invisibly, or nudges the mouse a tiny bit now and then so Teams, Slack and other apps keep you "available".
+
+KEEP AWAKE
+• Invisible: prevents sleep and screen lock, your cursor stays still
+• Move the mouse: the cursor moves a tiny bit now and then
+• Keep the display on, or only keep the PC itself awake
+• Timers from 15 minutes to 8 hours, until the end of the day or indefinitely
+• Turn off automatically at a set time every day
+
+MOVEMENT YOUR WAY
+• Patterns: small nudge, circle, zigzag or wander (like a hand)
+• Choose the interval, the range and when the first movement happens
+• Only move when you are not using the mouse or keyboard yourself
+• Natural variation in timing and path, and back to where the cursor was
+• Extra: scrolling, clicks at fixed spots or a silent key press (F15)
+
+SCHEDULES AND SMART PAUSES
+• Turns on automatically on chosen days and hours
+• Natural schedule: start and stop vary by 1 to 5 minutes per day
+• Pauses when the screen is locked, on battery or below a battery level
+• Only works with an external display or while a chosen app is running
+• Pauses while a chosen app is in front, such as a game or video call
+
+HANDY
+• Click the icon to switch on or off, right-click for the menu
+• Shortcut Ctrl + Alt + J, customisable
+• Optionally starts when you sign in
+• Remaining time shown at the icon
+• English and Dutch
+• No administrator rights needed
+
+PRIVACY
+Jigglr collects no data. No account, no analytics, no ads and no tracking. Your settings stay on your PC.
+
+Jigglr is free. Also available for Mac.
