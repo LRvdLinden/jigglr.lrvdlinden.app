@@ -1,0 +1,32 @@
+(Nederlandse referentiekopie, niet uploaden)
+
+WAT DE APP DOET
+Jigglr is een menubalk-app die de Mac wakker houdt. Dat kan onzichtbaar (alleen een power assertion) of door de cursor af en toe een klein stukje te bewegen, zodat chat- en videobel-apps de gebruiker als actief blijven tonen. Met timers, planning per weekdag en automatische pauzes (batterij, vergrendeld scherm, gekozen apps). Gratis, geen account, verzamelt geen gegevens.
+
+TESTEN
+1. Start Jigglr. Een kort startscherm, daarna een welkomstvenster van 2 pagina's. Pagina 1 legt de app uit; klik Doorgaan. Op pagina 2 kies je een modus (Onzichtbaar of Muis bewegen); klik "Aan de slag".
+2. Jigglr heeft GEEN Dock-icoon en geen hoofdvenster. Het icoon (cursor met boogjes) staat rechtsboven in de menubalk. Klik erop om het paneel te openen.
+3. Klik "Houd mijn Mac wakker". De status wordt "Wakker tot je stopt". "Zet uit" stopt. De knoppen 15 min tot Einde dag starten een timer; "Meer tijden" heeft langere timers.
+4. De schakelaar wisselt tussen Onzichtbaar en Muis bewegen.
+5. "Instellingen…" (of Cmd+,) opent het instellingenvenster met de tabs Wakker houden, Beweging, Planning, Voorwaarden en Algemeen.
+6. Sneltoets Control+Option+Command+J zet Jigglr overal aan/uit (aan te passen onder Algemeen).
+7. Opdrachten: Start Jigglr (optioneel minuten), Stop Jigglr en Jigglr aan/uit.
+8. Algemeen > "Toon het welkomstscherm" toont de introductie opnieuw.
+
+TOESTEMMINGEN
+Onzichtbaar heeft geen toestemming nodig. Muis bewegen (en optioneel scrollen, klikken, stille Shift-toets) stuurt invoer, wat macOS pas toestaat na toestemming voor Toegankelijkheid. De app legt dat uit met een knop "Toegang geven" die Systeeminstellingen > Privacy en beveiliging > Toegankelijkheid opent. Zonder toestemming houdt Jigglr de Mac onzichtbaar wakker. De app leest geen scherminhoud of getypte tekst; voor "alleen als ik de Mac niet gebruik" leest hij alleen hoeveel seconden sinds de laatste invoer zijn verstreken.
+
+GEGEVENS
+Geen netwerk nodig om te werken. Geen analytics, SDK's van derden, advertenties of tracking. Instellingen lokaal in UserDefaults.
+
+ACCOUNT
+Geen login nodig.
+
+AANKOPEN
+Geen in-app-aankopen, abonnementen of advertenties; gratis. Onder Algemeen staan links naar privacy, support, de website van de ontwikkelaar ("Meer apps") en "Steun de ontwikkelaar" (website); er wordt niets mee ontgrendeld.
+
+OVERIG
+Apple's standaard beoordelingsvraag (requestReview) hooguit eens per week, pas na een tijdje gebruik. "Open bij inloggen" via SMAppService.
+
+NIEUW
+Eerste versie.

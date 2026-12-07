@@ -1,0 +1,78 @@
+Jigglr: privacy
+In short: Jigglr collects nothing. Below you can read exactly what the app does on your Mac or PC, which permissions it uses and how this website works.
+
+No account: You never need to sign up.
+No tracking: No analytics, ads or trackers.
+Stays on your computer: Settings are stored locally only.
+
+Jigglr for Mac
+
+Jigglr runs entirely on your own Mac. It has no account and no server, and it needs no internet connection to work.
+
+• Jigglr collects no personal data and sends nothing to me or to anyone else.
+
+• The app contains no analytics, third-party crash reporting, ad network or tracker.
+
+• Your settings (such as mode, timers, schedule and shortcut) are stored locally on your Mac only, in the standard macOS preferences.
+
+The app’s privacy manifest says the same: no tracking and no collected data types.
+
+Permissions on a Mac
+
+Accessibility
+
+Only needed for Move mouse, clicking, scrolling and the silent key press. macOS asks for this permission before an app may move the cursor or send input. Jigglr uses it only to perform those actions. The app does not read your screen, any text or the keys you type.
+
+To tell whether you’re away, Jigglr only checks how many seconds have passed since your last input. It cannot see what you type or where you click.
+
+What Jigglr checks locally
+
+• Battery and power: to pause on battery or below a percentage.
+
+• Displays: to only run when an external display is connected.
+
+• Apps: if you turn on that condition, Jigglr checks which apps are running or in front.
+
+• Lock state: to pause when your screen is locked or another user is active.
+
+All of this happens on your Mac and is never stored or sent anywhere.
+
+Open at login, shortcut and Shortcuts
+
+Open at login uses the standard macOS feature. The keyboard shortcut is registered with macOS, so only that one combination reaches Jigglr. Actions in the Shortcuts app and Siri run locally through Apple’s system features.
+
+Jigglr for Windows
+
+On Windows too, Jigglr collects nothing and sends nothing. Your settings are stored locally in your own user profile only.
+
+• No admin rights: Jigglr runs as a single file under your own account and changes nothing in the system.
+
+• Move mouse and clicking use the standard Windows input features, only to perform those actions. The app does not read what you type or what’s on your screen.
+
+• Open at login uses the Windows startup setting for your own user account.
+
+• Downloading: the file comes straight from this website. The same applies as for any other visit, see This website.
+
+Donating
+
+If you donate via lrvdlinden.app/donate, you complete the payment with the payment service you choose there. Neither the app nor this website processes any payment details. What happens with a donation is explained in the lrvdlinden.app privacy policy.
+
+This website
+
+jigglr.lrvdlinden.app has no forms, accounts, cookies or analytics. Fonts are served from this website itself, not from an external service.
+
+As with any website, the server receives technical data when you visit, such as your IP address, the time, the requested page and your browser type. The hosting provider only uses this to keep the site secure and available, and keeps it briefly.
+
+Links to other sites, such as the donation page, take you to services with their own privacy policies.
+
+Your rights and contact
+
+Jigglr and this website are owned by Léon van der Linden. Because the app collects no personal data, there is nothing of yours for me to view, change or delete. If you still have a privacy question, get in touch via the support page.
+
+If you disagree with how your data is handled, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) or your local supervisory authority.
+
+Changes
+
+If anything changes in the app or this website that affects your privacy, I will update this policy and you’ll see the new date below.
+
+Last updated: 7 December 2026

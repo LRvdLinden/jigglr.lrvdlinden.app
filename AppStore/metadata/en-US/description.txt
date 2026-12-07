@@ -1,0 +1,38 @@
+Jigglr keeps your Mac awake and your status active, right from the menu bar.
+
+Click the icon in the menu bar and your Mac stops going to sleep. Choose whether Jigglr does this invisibly, or nudges the pointer a tiny bit now and then so chat and video call apps keep showing you as active.
+
+KEEP AWAKE
+• Invisible: prevents sleep without touching your pointer, no permission needed
+• Move mouse: the pointer moves a tiny bit so you stay active
+• Keep the display on, or only keep your Mac itself awake
+• Timers from 15 minutes to 12 hours, until the end of the day or until you stop
+• Stop automatically at a set time every day
+
+MOVEMENT YOUR WAY
+• Patterns: nudge, circle, zigzag or wander
+• Choose the rhythm, range and a start delay
+• Only move when you are not using the Mac yourself
+• Natural variation, and the pointer returns to where it was
+• Extra: scrolling, clicks at chosen positions or a silent key press
+
+SCHEDULES AND SMART PAUSES
+• Turns on automatically during your work days and hours
+• Natural times: shifted by 1 to 5 minutes each day
+• Pause on battery power or when the battery is low
+• Pause when the screen is locked or another user is active
+• Only work with an external display or while a chosen app is open
+• Pause while a chosen app is in front, handy for games and presentations
+
+HANDY
+• Keyboard shortcut ⌃⌥⌘J, customisable
+• Actions for the Shortcuts app: start, stop and toggle
+• Open at login
+• Pick your own menu bar icon and show the remaining time
+• Light, dark or automatic
+• English and Dutch
+
+PRIVACY
+Jigglr collects no data. No account, no analytics, no ads and no tracking. Your settings stay on your Mac.
+
+Jigglr is free. Find more apps by the developer in the settings under Discover.
