@@ -79,9 +79,11 @@ namespace Jigglr.UI
                     app.Prefs.Mode == KeepAwakeMode.Move, () => { app.Prefs.Mode = KeepAwakeMode.Move; app.SettingsChanged(); }));
                 flow.Controls.Add(Ui.HintLabel(L.T("Also keeps Teams, Slack and similar apps on 'available'.",
                                                    "Houdt ook Teams, Slack en dergelijke op 'beschikbaar'."), 18));
+                if (!PackageInfo.IsPackaged) {
                 var auto = Ui.Check(L.T("Start Jigglr when I sign in to Windows", "Jigglr starten als ik inlog bij Windows"), Autostart.IsEnabled, v => Autostart.SetEnabled(v));
                 auto.Margin = new Padding(0, 14, 0, 0);
                 flow.Controls.Add(auto);
+                }
                 flow.Controls.Add(Ui.HintLabel(L.T("Tip: Windows may hide new tray icons behind the ^ arrow. Drag Jigglr to the taskbar to keep it visible.",
                                                    "Tip: Windows verstopt nieuwe icoontjes soms achter het pijltje ^. Sleep Jigglr naar de taakbalk, dan blijft hij zichtbaar."), 0));
             }

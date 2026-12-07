@@ -48,7 +48,7 @@ namespace Jigglr.UI
             Engine.Changed += UpdateTray;
             UpdateTray();
 
-            if (Installer.IsRunningInstalled || !Installer.InstalledCopyExists) Autostart.RefreshPathIfEnabled();
+            if (!PackageInfo.IsPackaged && (Installer.IsRunningInstalled || !Installer.InstalledCopyExists)) Autostart.RefreshPathIfEnabled();
             prefs.LaunchCount++;
             prefs.Save();
 

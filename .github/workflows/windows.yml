@@ -69,3 +69,58 @@ jobs:
           name: Jigglr-Windows
           path: windows/Jigglr/bin/Release/net48/Jigglr.exe
           if-no-files-found: error
+
+      # ---- Microsoft Store (MSIX) ----------------------------------------
+      - name: MSIX-pakket maken
+        env:
+          IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME || 'LRvdLinden.Jigglr' }}
+          PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=JigglrTest' }}
+          PUBLISHER_DISPLAY: ${{ vars.MSIX_PUBLISHER_DISPLAY || 'LRvdLinden' }}
+        run: |
+          [xml]$proj = Get-Content windows/Jigglr/Jigglr.csproj
+          $version = ($proj.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version + ".0"
+          $layout = "msix-layout"
+          New-Item -ItemType Directory -Force $layout | Out-Null
+          Copy-Item windows/Jigglr/bin/Release/net48/Jigglr.exe $layout
+          Copy-Item -Recurse windows/Package/Assets $layout
+          (Get-Content windows/Package/AppxManifest.xml -Raw) `
+            -replace '__IDENTITY_NAME__', $env:IDENTITY_NAME `
+            -replace '__PUBLISHER_DISPLAY__', $env:PUBLISHER_DISPLAY `
+            -replace '__PUBLISHER__', $env:PUBLISHER `
+            -replace '__VERSION__', $version | Set-Content "$layout/AppxManifest.xml" -Encoding utf8
+          $kit = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\makeappx.exe" | Sort-Object FullName | Select-Object -Last 1
+          & $kit.FullName pack /o /d $layout /p Jigglr.msix
+          if ($LASTEXITCODE -ne 0) { throw "makeappx faalde" }
+          Copy-Item Jigglr.msix Jigglr-store-unsigned.msix
+
+      - name: MSIX testen (testcertificaat, installeren, starten, verwijderen)
+        env:
+          PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=JigglrTest' }}
+        run: |
+          $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject $env:PUBLISHER -CertStoreLocation Cert:\CurrentUser\My `
+            -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          $pwd = ConvertTo-SecureString -String "test" -Force -AsPlainText
+          Export-PfxCertificate -Cert $cert -FilePath test.pfx -Password $pwd | Out-Null
+          Export-Certificate -Cert $cert -FilePath test.cer | Out-Null
+          Import-Certificate -FilePath test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1
+          & $signtool.FullName sign /fd SHA256 /f test.pfx /p test Jigglr.msix
+          if ($LASTEXITCODE -ne 0) { throw "signtool faalde" }
+          Add-AppxPackage -Path Jigglr.msix
+          $pkg = Get-AppxPackage | Where-Object { $_.Name -like '*Jigglr*' } | Select-Object -First 1
+          if (-not $pkg) { throw "pakket niet geïnstalleerd" }
+          "Geïnstalleerd: $($pkg.PackageFullName)"
+          Start-Process "shell:AppsFolder\$($pkg.PackageFamilyName)!Jigglr"
+          Start-Sleep -Seconds 10
+          $proc = Get-Process Jigglr -ErrorAction SilentlyContinue
+          if (-not $proc) { throw "Jigglr (MSIX) draait niet" }
+          "Draait als MSIX: pid $($proc.Id) uit $($proc.Path)"
+          if ($proc.Path -notlike "*WindowsApps*") { throw "verkeerde exe gestart: $($proc.Path)" }
+          $proc | Stop-Process -Force
+          Remove-AppxPackage -Package $pkg.PackageFullName
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jigglr-Store-MSIX
+          path: Jigglr-store-unsigned.msix
+          if-no-files-found: error

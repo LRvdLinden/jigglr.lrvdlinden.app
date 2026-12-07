@@ -113,14 +113,23 @@ namespace Jigglr.UI
             pg.Controls.Add(Ui.Check(L.T("Turn on when Jigglr starts", "Aanzetten zodra Jigglr start"), p.ActivateOnLaunch, v => { p.ActivateOnLaunch = v; Changed(); }));
 
             pg.Controls.Add(Ui.Section(L.T("Startup", "Opstarten")));
-            var auto = Ui.Check(L.T("Start Jigglr when I sign in to Windows", "Jigglr starten als ik inlog bij Windows"), Autostart.IsEnabled, _ => { });
-            auto.CheckedChanged += (_, __) =>
+            if (PackageInfo.IsPackaged)
             {
-                if (!Autostart.SetEnabled(auto.Checked)) auto.Checked = Autostart.IsEnabled;
-            };
-            pg.Controls.Add(auto);
-            pg.Controls.Add(Ui.HintLabel(L.T("Only for your own account; no administrator rights needed.",
-                                             "Alleen voor je eigen account; er zijn geen beheerdersrechten nodig."), 18));
+                pg.Controls.Add(Ui.HintLabel(L.T("Turn 'Jigglr' on under Windows Settings > Apps > Startup to start it when you sign in.",
+                                                 "Zet 'Jigglr' aan bij Windows-instellingen > Apps > Opstarten om hem bij het inloggen te starten.")));
+                pg.Controls.Add(Ui.Button(L.T("Open startup apps", "Opstart-apps openen"), () => TrayApp.Open("ms-settings:startupapps")));
+            }
+            else
+            {
+                var auto = Ui.Check(L.T("Start Jigglr when I sign in to Windows", "Jigglr starten als ik inlog bij Windows"), Autostart.IsEnabled, _ => { });
+                auto.CheckedChanged += (_, __) =>
+                {
+                    if (!Autostart.SetEnabled(auto.Checked)) auto.Checked = Autostart.IsEnabled;
+                };
+                pg.Controls.Add(auto);
+                pg.Controls.Add(Ui.HintLabel(L.T("Only for your own account; no administrator rights needed.",
+                                                 "Alleen voor je eigen account; er zijn geen beheerdersrechten nodig."), 18));
+            }
 
             pg.Controls.Add(Ui.Section(L.T("Keyboard shortcut", "Sneltoets")));
             pg.Controls.Add(Ui.Check(L.T("Turn on/off with a shortcut", "Aan/uit zetten met een sneltoets"), p.HotkeyEnabled, v =>
@@ -380,14 +389,20 @@ namespace Jigglr.UI
 
             pg.Controls.Add(Ui.Section(L.T("Links", "Links")));
             pg.Controls.Add(Ui.Link(L.T("Website", "Website"), AppInfo.WebsiteLocalized));
-            pg.Controls.Add(Ui.Link(L.T("Download the latest version", "Nieuwste versie downloaden"), AppInfo.DownloadLocalized));
+            if (!PackageInfo.IsPackaged)
+                pg.Controls.Add(Ui.Link(L.T("Download the latest version", "Nieuwste versie downloaden"), AppInfo.DownloadLocalized));
             pg.Controls.Add(Ui.Link(L.T("Support", "Support"), AppInfo.SupportLocalized));
             pg.Controls.Add(Ui.Link(AppInfo.SupportEmail, "mailto:" + AppInfo.SupportEmail + "?subject=Jigglr%20for%20Windows%20" + AppInfo.Version));
             pg.Controls.Add(Ui.Link(L.T("Privacy", "Privacy"), AppInfo.PrivacyLocalized));
             pg.Controls.Add(Ui.Link(L.T("More apps by LRvdLinden", "Meer apps van LRvdLinden"), AppInfo.MoreApps));
 
             pg.Controls.Add(Ui.Section(L.T("Installation", "Installatie")));
-            if (Installer.IsRunningInstalled)
+            if (PackageInfo.IsPackaged)
+            {
+                pg.Controls.Add(Ui.HintLabel(L.T("Installed from the Microsoft Store; updates arrive automatically.",
+                                                 "Geïnstalleerd via de Microsoft Store; updates komen automatisch.")));
+            }
+            else if (Installer.IsRunningInstalled)
             {
                 pg.Controls.Add(Ui.HintLabel(L.T("Jigglr is installed for your account only.", "Jigglr is alleen voor jouw account geïnstalleerd.")));
                 pg.Controls.Add(Ui.Button(L.T("Remove Jigglr…", "Jigglr verwijderen…"), () => Installer.Launch(Installer.InstalledExe, "--uninstall")));

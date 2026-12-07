@@ -49,7 +49,7 @@ namespace Jigglr
             if (args.Contains("--selftest")) return SelfTest();
             if (args.Contains("--selftest-install")) return SelfTestInstall();
 
-            if (args.Contains("--uninstall")) return Uninstall();
+            if (args.Contains("--uninstall") && !PackageInfo.IsPackaged) return Uninstall();
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -63,7 +63,7 @@ namespace Jigglr
             if (!Acquire(mutex, args.Contains("--wait") ? 10000 : 0))
             {
                 // Jigglr draait al. Is dit een nieuw gedownloade versie naast een geïnstalleerde? Dan bijwerken aanbieden.
-                if (!Installer.IsRunningInstalled && Installer.InstalledCopyExists &&
+                if (!PackageInfo.IsPackaged && !Installer.IsRunningInstalled && Installer.InstalledCopyExists &&
                     Ask(L.T($"Jigglr is already running. Replace the installed version with this version ({AppInfo.Version})?",
                             $"Jigglr draait al. Wil je de geïnstalleerde versie vervangen door deze versie ({AppInfo.Version})?")))
                 {
@@ -80,7 +80,7 @@ namespace Jigglr
             try
             {
                 // Gestart vanuit bijvoorbeeld Downloads: aanbieden om (zonder beheerdersrechten) te installeren.
-                if (!Installer.IsRunningInstalled && !args.Contains("--portable") &&
+                if (!PackageInfo.IsPackaged && !Installer.IsRunningInstalled && !args.Contains("--portable") &&
                     (Installer.InstalledCopyExists || !settings.DeclinedInstall))
                 {
                     bool update = Installer.InstalledCopyExists;

@@ -36,3 +36,18 @@ dotnet run --project windows/Jigglr.Tests                  # unit-tests (ook op 
 Het doel is .NET Framework 4.8, dat standaard in Windows 10/11 zit; er hoeft dus geen runtime geïnstalleerd te worden. De workflow `.github/workflows/windows.yml` bouwt en test de exe op een echte Windows-machine (selftest, installeren/verwijderen zonder admin, opstarttest) en levert hem als artifact.
 
 Startopties: `--portable`, `--settings`, `--uninstall`, `--selftest`.
+
+## Microsoft Store (MSIX)
+
+`windows/Package/` bevat het MSIX-manifest en de tegels. De workflow bouwt `Jigglr-store-unsigned.msix` (artifact *Jigglr-Store-MSIX*) en test het pakket door het met een testcertificaat te installeren, te starten en weer te verwijderen. Microsoft ondertekent het pakket zelf bij publicatie in de Store, waardoor SmartScreen geen waarschuwing meer toont.
+
+Eenmalig in Partner Center (gratis voor individuele ontwikkelaars):
+
+1. Maak een app aan en reserveer de naam **Jigglr**.
+2. Neem bij *Productidentiteit* deze drie waarden over als repository-variabelen (Settings › Secrets and variables › Actions › Variables):
+   - `MSIX_IDENTITY_NAME` = *Package/Identity/Name*
+   - `MSIX_PUBLISHER` = *Package/Identity/Publisher* (begint met `CN=`)
+   - `MSIX_PUBLISHER_DISPLAY` = *Package/Properties/PublisherDisplayName*
+3. Draai de workflow opnieuw en upload de MSIX uit het artifact bij de inzending.
+
+In de Store-versie regelt Windows installeren en bijwerken; starten bij inloggen zet je aan via Instellingen › Apps › Opstarten (de app heeft daar een knop voor).
