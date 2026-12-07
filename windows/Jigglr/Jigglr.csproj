@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Jigglr voor Windows.
+    .NET Framework 4.8 zit standaard in Windows 10 (1903+) en Windows 11, dus de exe
+    draait zonder installatie en zonder beheerdersrechten (één klein bestand).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Jigglr</AssemblyName>
+    <RootNamespace>Jigglr</RootNamespace>
+    <ApplicationIcon>Resources\jigglr.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>Jigglr</Product>
+    <Company>LRvdLinden</Company>
+    <Copyright>© 2026 LRvdLinden</Copyright>
+    <Description>Jigglr – keeps your PC awake</Description>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <DebugType>embedded</DebugType>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\jigglr.ico" LogicalName="Jigglr.jigglr.ico" />
+    <EmbeddedResource Include="Resources\tray-on.ico" LogicalName="Jigglr.tray-on.ico" />
+    <EmbeddedResource Include="Resources\tray-off.ico" LogicalName="Jigglr.tray-off.ico" />
+    <EmbeddedResource Include="Resources\logo.png" LogicalName="Jigglr.logo.png" />
+  </ItemGroup>
+</Project>

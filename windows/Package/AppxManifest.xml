@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MSIX-pakket van Jigglr voor de Microsoft Store.
+  __IDENTITY_NAME__, __PUBLISHER__ en __PUBLISHER_DISPLAY__ worden door de workflow ingevuld met de
+  Productidentiteit uit Partner Center (Store ID 9N398BQ3X4MV); repo-variabelen MSIX_* kunnen ze overschrijven.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap desktop rescap">
+
+  <Identity Name="__IDENTITY_NAME__" Publisher="__PUBLISHER__" Version="__VERSION__" ProcessorArchitecture="neutral" />
+
+  <Properties>
+    <DisplayName>Jigglr: Mouse mover</DisplayName>
+    <PublisherDisplayName>__PUBLISHER_DISPLAY__</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>Keeps your PC awake and your status active, right from the system tray.</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.18362.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+    <Resource Language="nl-nl" />
+  </Resources>
+
+  <Applications>
+    <Application Id="Jigglr" Executable="Jigglr.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Jigglr"
+        Description="Keeps your PC awake and your status active."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- Starten bij inloggen; de gebruiker zet dit aan in Jigglr of via Instellingen > Apps > Opstarten. -->
+        <desktop:Extension Category="windows.startupTask" Executable="Jigglr.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="JigglrStartup" Enabled="false" DisplayName="Jigglr" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

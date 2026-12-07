@@ -1,0 +1,126 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ["windows/**", ".github/workflows/windows.yml"]
+  pull_request:
+    paths: ["windows/**", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Unit-tests
+        run: dotnet run --project windows/Jigglr.Tests -c Release
+
+      - name: Build Jigglr.exe (.NET Framework 4.8, AnyCPU)
+        run: dotnet build windows/Jigglr/Jigglr.csproj -c Release -warnaserror
+
+      - name: Selftest (resources, instellingen, patronen)
+        run: |
+          $exe = "windows/Jigglr/bin/Release/net48/Jigglr.exe"
+          $p = Start-Process $exe -ArgumentList "--selftest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "selftest faalde ($($p.ExitCode))" }
+
+      - name: Installeren en verwijderen zonder beheerdersrechten
+        run: |
+          $exe = "windows/Jigglr/bin/Release/net48/Jigglr.exe"
+          $p = Start-Process $exe -ArgumentList "--selftest-install" -Wait -PassThru
+          $log = "$env:APPDATA\Jigglr\error.log"
+          if (Test-Path $log) { Get-Content $log }
+          if ($p.ExitCode -ne 0) { throw "install-test faalde ($($p.ExitCode))" }
+          Start-Sleep -Seconds 4
+          if (Test-Path "$env:LOCALAPPDATA\Programs\Jigglr") { throw "installatiemap niet opgeruimd" }
+
+      - name: Opstarttest (app draait 10 seconden in het systeemvak)
+        run: |
+          $exe = Resolve-Path "windows/Jigglr/bin/Release/net48/Jigglr.exe"
+          $p = Start-Process $exe -ArgumentList "--portable" -PassThru
+          Start-Sleep -Seconds 10
+          if ($p.HasExited) { throw "Jigglr is gestopt met code $($p.ExitCode)" }
+          if (-not (Test-Path "$env:APPDATA\Jigglr\settings.json")) { throw "geen settings.json" }
+          Get-Content "$env:APPDATA\Jigglr\settings.json"
+          # Tweede start mag geen tweede proces laten draaien
+          $p2 = Start-Process $exe -PassThru
+          if (-not $p2.WaitForExit(10000)) { throw "tweede instantie bleef draaien" }
+          Stop-Process -Id $p.Id -Force
+          $log = "$env:APPDATA\Jigglr\error.log"
+          if (Test-Path $log) { Get-Content $log; throw "error.log gevonden" }
+
+      - name: Exe-info
+        run: |
+          $f = Get-Item "windows/Jigglr/bin/Release/net48/Jigglr.exe"
+          "{0} bytes, versie {1}" -f $f.Length, $f.VersionInfo.ProductVersion
+          (Get-FileHash $f -Algorithm SHA256).Hash
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jigglr-Windows
+          path: windows/Jigglr/bin/Release/net48/Jigglr.exe
+          if-no-files-found: error
+
+      # ---- Microsoft Store (MSIX) ----------------------------------------
+      - name: MSIX-pakket maken
+        env:
+          IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME || '6500Appster.nu.JigglrMousemover' }}
+          PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=8721B953-8B53-4684-AE30-BF5F30766E81' }}
+          PUBLISHER_DISPLAY: ${{ vars.MSIX_PUBLISHER_DISPLAY || 'Appster.nu' }}
+        run: |
+          [xml]$proj = Get-Content windows/Jigglr/Jigglr.csproj
+          $version = ($proj.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version + ".0"
+          $layout = "msix-layout"
+          New-Item -ItemType Directory -Force $layout | Out-Null
+          Copy-Item windows/Jigglr/bin/Release/net48/Jigglr.exe $layout
+          Copy-Item -Recurse windows/Package/Assets $layout
+          (Get-Content windows/Package/AppxManifest.xml -Raw) `
+            -replace '__IDENTITY_NAME__', $env:IDENTITY_NAME `
+            -replace '__PUBLISHER_DISPLAY__', $env:PUBLISHER_DISPLAY `
+            -replace '__PUBLISHER__', $env:PUBLISHER `
+            -replace '__VERSION__', $version | Set-Content "$layout/AppxManifest.xml" -Encoding utf8
+          $kit = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\makeappx.exe" | Sort-Object FullName | Select-Object -Last 1
+          & $kit.FullName pack /o /d $layout /p Jigglr.msix
+          if ($LASTEXITCODE -ne 0) { throw "makeappx faalde" }
+          Copy-Item Jigglr.msix "Jigglr-$version-store.msix"
+
+      - name: MSIX testen (testcertificaat, installeren, starten, verwijderen)
+        env:
+          PUBLISHER: ${{ vars.MSIX_PUBLISHER || 'CN=8721B953-8B53-4684-AE30-BF5F30766E81' }}
+        run: |
+          $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject $env:PUBLISHER -CertStoreLocation Cert:\CurrentUser\My `
+            -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          $pwd = ConvertTo-SecureString -String "test" -Force -AsPlainText
+          Export-PfxCertificate -Cert $cert -FilePath test.pfx -Password $pwd | Out-Null
+          Export-Certificate -Cert $cert -FilePath test.cer | Out-Null
+          Import-Certificate -FilePath test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1
+          & $signtool.FullName sign /fd SHA256 /f test.pfx /p test Jigglr.msix
+          if ($LASTEXITCODE -ne 0) { throw "signtool faalde" }
+          Add-AppxPackage -Path Jigglr.msix
+          $pkg = Get-AppxPackage | Where-Object { $_.Name -like '*Jigglr*' } | Select-Object -First 1
+          if (-not $pkg) { throw "pakket niet geïnstalleerd" }
+          "Geïnstalleerd: $($pkg.PackageFullName)"
+          Start-Process "shell:AppsFolder\$($pkg.PackageFamilyName)!Jigglr"
+          Start-Sleep -Seconds 10
+          $proc = Get-Process Jigglr -ErrorAction SilentlyContinue
+          if (-not $proc) { throw "Jigglr (MSIX) draait niet" }
+          "Draait als MSIX: pid $($proc.Id) uit $($proc.Path)"
+          if ($proc.Path -notlike "*WindowsApps*") { throw "verkeerde exe gestart: $($proc.Path)" }
+          $proc | Stop-Process -Force
+          Remove-AppxPackage -Package $pkg.PackageFullName
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jigglr-Store-MSIX
+          path: Jigglr-*-store.msix
+          if-no-files-found: error
