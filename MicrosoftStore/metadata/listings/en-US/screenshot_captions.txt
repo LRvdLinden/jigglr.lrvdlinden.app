@@ -1,0 +1,5 @@
+Click the tray icon to switch on or off. Right-click for timers and settings.
+Keep awake invisibly or move the mouse now and then. No administrator rights needed.
+Choose pattern, range and rhythm, with optional scrolling, clicks and a silent key press.
+Turns on automatically during your work days and hours, with a daily stop time.
+Pauses when the screen is locked, on battery or while a chosen app is in front.

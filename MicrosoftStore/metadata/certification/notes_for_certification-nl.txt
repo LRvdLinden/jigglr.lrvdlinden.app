@@ -1,0 +1,5 @@
+(Nederlandse referentie, niet plakken)
+Jigglr is een systeemvak-app die de pc wakker houdt. Geen hoofdvenster: het icoon staat rechtsonder (eventueel achter ^). Bij de eerste start verschijnt een kort welkomstvenster.
+Testen: linksklik op het icoon zet aan/uit. Rechtsklik opent het menu met Aanzetten voor (timers), Muis bewegen, Scherm aan houden, Instellingen…, Doneren en Jigglr afsluiten. Instellingen heeft de tabs Algemeen, Beweging, Planning, Pauzeren en Over. Sneltoets Ctrl+Alt+J.
+Geen account, geen aankopen of advertenties. Doneren opent de website; ontgrendelt niets. Verzamelt geen gegevens.
+runFullTrust: nodig voor SetThreadExecutionState, SendInput en RegisterHotKey.

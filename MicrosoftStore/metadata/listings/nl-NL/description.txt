@@ -1,0 +1,37 @@
+Jigglr houdt je pc wakker en je status actief, gewoon vanuit het systeemvak.
+
+Klik op het icoon en je pc gaat niet meer slapen of vergrendelen. Kies of Jigglr dat onzichtbaar doet, of af en toe de muis een klein stukje beweegt, zodat ook Teams, Slack en andere apps je op "beschikbaar" houden.
+
+WAKKER HOUDEN
+• Onzichtbaar: voorkomt slaapstand en vergrendeling, je cursor blijft stil
+• Muis bewegen: de cursor beweegt af en toe een klein stukje
+• Scherm aan houden, of alleen de pc wakker houden
+• Timers van 15 minuten tot 8 uur, tot het einde van de dag of onbeperkt
+• Elke dag automatisch uitzetten op een vast tijdstip
+
+BEWEGING NAAR JE ZIN
+• Patronen: klein duwtje, cirkel, zigzag of dwalen (als een hand)
+• Kies het interval, het bereik en wanneer de eerste beweging komt
+• Alleen bewegen als je muis en toetsenbord zelf niet gebruikt
+• Natuurlijke variatie in tijd en pad, en terug naar waar de cursor stond
+• Extra: scrollen, klikken op vaste plekken of een stille toetsaanslag (F15)
+
+PLANNING EN SLIMME PAUZES
+• Automatisch aan op gekozen dagen en tijden
+• Natuurlijke planning: start en stop wisselen 1 tot 5 minuten per dag
+• Pauzeren bij een vergrendeld scherm, op batterij of onder een batterijpercentage
+• Alleen werken met een extern scherm of als een gekozen app draait
+• Pauzeren als een gekozen app vooraan staat, zoals een game of videogesprek
+
+HANDIG
+• Klik op het icoon om aan of uit te zetten, rechtsklik voor het menu
+• Sneltoets Ctrl + Alt + J, zelf in te stellen
+• Start desgewenst automatisch als je inlogt
+• Resterende tijd zichtbaar bij het icoon
+• Nederlands en Engels
+• Geen beheerdersrechten nodig
+
+PRIVACY
+Jigglr verzamelt geen gegevens. Geen account, geen analytics, geen advertenties en geen tracking. Je instellingen blijven op je pc.
+
+Jigglr is gratis. Ook beschikbaar voor de Mac.

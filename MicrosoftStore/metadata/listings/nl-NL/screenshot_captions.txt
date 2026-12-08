@@ -1,0 +1,5 @@
+Klik op het icoon in het systeemvak om aan of uit te zetten. Rechtsklik voor timers en instellingen.
+Onzichtbaar wakker houden of af en toe de muis bewegen. Geen beheerdersrechten nodig.
+Kies patroon, bereik en ritme, met optioneel scrollen, klikken en een stille toetsaanslag.
+Automatisch aan op je werkdagen en -tijden, met een dagelijkse stoptijd.
+Pauzeert bij een vergrendeld scherm, op batterij of als een gekozen app vooraan staat.

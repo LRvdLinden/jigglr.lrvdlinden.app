@@ -1,0 +1,13 @@
+Prevents sleep and screen lock
+Optionally moves the mouse
+Keeps Teams and Slack on available
+Patterns: nudge, circle, zigzag or wander
+Optional scrolling, clicks and silent key press
+Timers from 15 minutes to 8 hours
+Weekday schedule
+Pauses when locked or on battery
+Pauses while a chosen app is in front
+Global shortcut Ctrl + Alt + J
+Starts automatically at sign-in
+No administrator rights needed
+Free, no ads, no tracking
