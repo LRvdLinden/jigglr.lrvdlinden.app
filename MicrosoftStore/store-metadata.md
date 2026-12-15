@@ -129,7 +129,7 @@ HANDIG
 PRIVACY
 Jigglr verzamelt geen gegevens. Geen account, geen analytics, geen advertenties en geen tracking. Je instellingen blijven op je pc.
 
-Jigglr is gratis. Ook beschikbaar voor de Mac.
+Jigglr is gratis.
 ```
 **What's new in this version (Wat is er nieuw)** (max. 1.500)
 ```
@@ -232,7 +232,7 @@ HANDY
 PRIVACY
 Jigglr collects no data. No account, no analytics, no ads and no tracking. Your settings stay on your PC.
 
-Jigglr is free. Also available for Mac.
+Jigglr is free.
 ```
 **What's new in this version (Wat is er nieuw)** (max. 1.500)
 ```
