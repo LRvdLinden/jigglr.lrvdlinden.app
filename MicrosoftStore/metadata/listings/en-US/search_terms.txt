@@ -1,7 +1,7 @@
-mouse jiggler
 mouse mover
+move mouse
 keep awake
 anti sleep
-teams available
-caffeine
+prevent sleep
+stay available
 no sleep
