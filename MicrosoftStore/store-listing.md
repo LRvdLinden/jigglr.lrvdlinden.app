@@ -58,7 +58,7 @@ Gratis, zonder advertenties en zonder tracking.
 - Globale sneltoets
 - Gratis, geen advertenties
 
-**Zoektermen (max. 7):** mouse jiggler, muis bewegen, wakker houden, anti slaap, teams beschikbaar, caffeine, keep awake
+**Zoektermen (max. 7):** muis bewegen, wakker houden, anti slaap, slaapstand voorkomen, beschikbaar blijven, mouse mover, keep awake
 
 ---
 
@@ -96,7 +96,7 @@ Free, no ads, no tracking.
 - Global keyboard shortcut
 - Free, no ads
 
-**Search terms:** mouse jiggler, mouse mover, keep awake, anti sleep, teams available, caffeine, no sleep
+**Search terms:** mouse mover, move mouse, keep awake, anti sleep, prevent sleep, stay available, no sleep
 
 ---
 

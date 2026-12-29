@@ -173,12 +173,12 @@ Eerste versie van Jigglr voor Windows.
 | Additional system requirements: Recommended hardware | Toetsenbord en muis of touchpad |
 
 **Search terms (Zoektermen)** (max. 7)
-1. mouse jiggler
-2. muis bewegen
-3. wakker houden
-4. anti slaap
-5. teams beschikbaar
-6. caffeine
+1. muis bewegen
+2. wakker houden
+3. anti slaap
+4. slaapstand voorkomen
+5. beschikbaar blijven
+6. mouse mover
 7. keep awake
 
 **Additional information (Aanvullende informatie)**
@@ -276,12 +276,12 @@ First release of Jigglr for Windows.
 | Additional system requirements: Recommended hardware | Keyboard and mouse or touchpad |
 
 **Search terms (Zoektermen)** (max. 7)
-1. mouse jiggler
-2. mouse mover
+1. mouse mover
+2. move mouse
 3. keep awake
 4. anti sleep
-5. teams available
-6. caffeine
+5. prevent sleep
+6. stay available
 7. no sleep
 
 **Additional information (Aanvullende informatie)**
